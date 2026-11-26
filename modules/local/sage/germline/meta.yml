@@ -54,7 +54,7 @@ input:
   - sage_known_hotspots_germline:
       type: file
       description: SAGE germline known hotspots file
-      pattern: "*.{vcf.gz}"
+      pattern: "*.{tsv.gz}"
   - sage_highconf_regions:
       type: file
       description: SAGE high confidence regions file

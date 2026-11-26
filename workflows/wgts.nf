@@ -472,8 +472,6 @@ workflow WGTS {
             ref_data.genome_version,
             ref_data.genome_fai,
             ref_data.genome_dict,
-            hmf_data.sage_known_hotspots_somatic,
-            hmf_data.sage_known_hotspots_germline,
             driver_gene_panel,
             hmf_data.ensembl_data_resources,
             hmf_data.germline_amp_del_freq,
