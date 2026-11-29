@@ -392,6 +392,17 @@ class WorkflowMain {
                 Nextflow.exit(1)
             }
 
+            // The built-in TSO500 panel is an Illumina assay with Illumina-specific panel resources
+            if (params.panel.toLowerCase() == 'tso500' && sequencing_platform != Constants.SequencingPlatform.ILLUMINA) {
+                log.error "\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n" +
+                    "  The built-in TSO500 panel is an Illumina assay and its panel resources are\n" +
+                    "  Illumina-specific, so it cannot be used with sequencing platform\n" +
+                    "  ${params.sequencing_platform}.\n" +
+                    "  Select the Illumina platform or create a custom panel for this platform.\n" +
+                    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+                Nextflow.exit(1)
+            }
+
         }
 
         if (run_mode == Constants.RunMode.PURITY_ESTIMATE) {
