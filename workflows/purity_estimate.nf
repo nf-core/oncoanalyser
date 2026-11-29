@@ -69,7 +69,7 @@ workflow PURITY_ESTIMATE {
 
         // channel: [ meta, fastq_info, fastq_fwd, fastq_rev ]
         ch_align_dna_input = channel.empty()
-        if (params.fastp_umi_enabled || params.fastq_tools_umi_enabled) {
+        if (params.fastp_umi_enabled) {
 
             READ_UMI_PROCESSING(
                 ch_inputs,
