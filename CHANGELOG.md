@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 - [368](https://github.com/nf-core/oncoanalyser/pull/368) - Update HMF reference data bundles to 3.0.1--3
 - [367](https://github.com/nf-core/oncoanalyser/pull/367) - Fixes minor errors in MultiQC plugin tool and process
 - [365](https://github.com/nf-core/oncoanalyser/pull/365) - Fix known_umis crash in panel resource creation
+  - Reject fastq-tools UMI processing in purity_estimate mode
 - [347](https://github.com/nf-core/oncoanalyser/pull/347) - Various fixes for 3.0.1
   - Pass somatic hotspots to the PAVE PON builder
   - Update the ESVEE container to a Java-compatible build
@@ -16,6 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
   - Update ORANGE to 5.0.3 to fix a targeted tumor/normal crash
 - [353](https://github.com/nf-core/oncoanalyser/pull/353) - Fix nf-schema stalling when running offline
 - [336](https://github.com/nf-core/oncoanalyser/pull/336) - Fix missing MSI model resources
+  - Require msi_model_error_rates for SBX/Ultima panels in targeted mode
+  - Report REDUX MSI prediction in WGTS mode
 - [335](https://github.com/nf-core/oncoanalyser/pull/335) - Fix WISP arguments
   - Pass the normal sample ID in tumor/normal mode
   - Pass `-sequencing_type`
@@ -23,11 +26,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 
 ### Software dependencies
 
-| Dependency       | Old version | New version |
-| ---------------- | ----------- | ----------- |
-| `MultiQC plugin` | 0.1.0       | 0.1.1       |
-| `ORANGE`         | 5.0.1       | 5.0.3       |
-| `REDUX`          | 2.0.5       | 2.0.7       |
+| Dependency       | Old version       | New version       |
+| ---------------- | ----------------- | ----------------- |
+| `ESVEE`          | 2.0.1--hdfd78af_0 | 2.0.1--hdfd78af_1 |
+| `MultiQC plugin` | 0.1.0             | 0.1.1             |
+| `ORANGE`         | 5.0.1             | 5.0.3             |
+| `REDUX`          | 2.0.5             | 2.0.7             |
 
 ### Reference data
 
@@ -35,6 +39,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
 | ---------------------------- | ----------- | ----------- |
 | `Hartwig pipeline resources` | 3.0.0--8    | 3.0.1--3    |
 | `Hartwig TSO500 resources`   | 3.0.0--8    | 3.0.1--3    |
+
+3.0.1 requires the 3.0.1--3 reference data bundle. The following `hmf_data_paths` keys were renamed or added:
+
+| Key                              | Change                                   |
+| -------------------------------- | ---------------------------------------- |
+| `msi_model_coefficients`         | Renamed to `msi_model_coefs_illumina`    |
+| `msi_model_error_rates`          | Renamed to `msi_model_error_rates_panel` |
+| `msi_model_coefs_sbx`            | New                                      |
+| `msi_model_coefs_ultima`         | New                                      |
+| `msi_model_error_rates_illumina` | New                                      |
+| `msi_model_error_rates_sbx`      | New                                      |
+| `msi_model_error_rates_ultima`   | New                                      |
+| `isofox_fusion_cohort`           | New                                      |
+
+All non-empty entries are existence-checked, so locally staged 3.0.0--8 bundles and custom configurations must be updated.
 
 ## [[3.0.0](https://github.com/nf-core/oncoanalyser/releases/tag/3.0.0)] Scarlet Honeyeater - 2026-09-01
 
