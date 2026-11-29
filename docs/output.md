@@ -127,6 +127,7 @@ _No outputs are published directly from STAR, see [Picard MarkDuplicates](#picar
   - `<tumor_dna_id>.redux.duplicate_freq.tsv`: Tumor DNA sample duplicate read frequencies.
   - `<tumor_dna_id>.redux.jitter_params.tsv`: Tumor DNA sample microsatellite jitter model parameters.
   - `<tumor_dna_id>.redux.ms_table.tsv.gz`: Tumor DNA sample aggregated repeat units and repeat counts.
+  - `<tumor_dna_id>.redux.msi_prediction.tsv`: Tumor DNA sample microsatellite instability prediction.
 
 - `<group_id>/alignments/<normal_dna_id>/`
   - `<normal_dna_id>.redux.bam`: Normal DNA sample read alignments.

@@ -966,6 +966,9 @@ params {
 The path is resolved relative to `ref_data_hmf_data_path` and the file must exist. fastq-tools UMI processing is not
 supported in `purity_estimate` mode.
 
+The default reference data tarball does not include a custom known UMIs file. To use one, stage the reference data
+locally and set `ref_data_hmf_data_path` to that directory with the file in place.
+
 Below is an R1 FASTQ entry before and after TWIST UMI stripping:
 
 **Before:**
@@ -992,7 +995,7 @@ IIIIIIIIIIIIIIIIIIIIIIIIIIII#I#IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII
 ## Process selection
 
 It is possible to exclude or manually select specific processes when running `oncoanalyser`. The full list of processes that can
-be selected is available [here](https://github.com/nf-core/oncoanalyser/blob/3.0.1/lib/Constants.groovy#L53).
+be selected is available [here](https://github.com/nf-core/oncoanalyser/blob/3.0.1/lib/Constants.groovy#L65).
 
 :::warning
 
