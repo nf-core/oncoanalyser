@@ -146,8 +146,10 @@ workflow PANEL_RESOURCE_CREATION {
         ref_data.genome_dict,
         hmf_data.unmap_regions,
         hmf_data.msi_jitter_sites,
-        hmf_data_seq_platform.msi_model_coefs,
-        hmf_data.msi_model_error_rates_panel,
+        [],  // msi_model_coefficients
+        [],  // msi_model_error_rates
+        // NOTE(LN): Panel MSI error rates don't yet exist at this pipeline stage.
+        // Error rates training is a later workflow, implemented in a future oncoanalyser release.
         params.sequencing_platform,
         true,  // targeted_mode
         params.redux_umi_enabled,
