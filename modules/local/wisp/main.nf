@@ -14,7 +14,6 @@ process WISP {
         // tumor-only mode with arg `-skip_reference_id` if needed
         path(primary_purple_dir, stageAs: 'purple_primary'),
         path(primary_amber_dir, stageAs: 'amber_primary'),
-        path(primary_normal_aln),
         path(longitudinal_redux_dir, stageAs: 'redux_longitudinal'),
         path(longitudinal_amber_dir, stageAs: 'amber_longitudinal'),
         path(longitudinal_cobalt_dir, stageAs: 'cobalt_longitudinal'),
