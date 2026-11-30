@@ -39,7 +39,7 @@ process WISP {
 
     def reference_arg = meta.normal_id
         ? "-reference ${meta.normal_id}"
-        : '-infer_vcf_reference_id'  // NOTE(LN): Normal sample is absent in targeted purity estimate mode, and optional in WGS mode
+        : '-infer_vcf_reference_id'  // NOTE(LN): Normal sample is absent in targeted purity estimate mode
 
     def amber_dir_arg
     def cobalt_dir_arg
@@ -57,15 +57,9 @@ process WISP {
 
     } else {
 
-        if (primary_amber_dir && primary_normal_aln) {
-            amber_dir_arg = '-amber_dir amber_dir__prepared/'
-            purity_methods += 'AMBER_LOH'
-        } else {
-            amber_dir_arg = ''
-        }
-
+        amber_dir_arg = '-amber_dir amber_dir__prepared/'
         cobalt_dir_arg = "-cobalt_dir ${longitudinal_cobalt_dir}"
-        purity_methods += 'COPY_NUMBER'
+        purity_methods += ['AMBER_LOH', 'COPY_NUMBER']
 
         gc_ratio_min_arg = ''
         write_types_arg = '-write_types ALL'

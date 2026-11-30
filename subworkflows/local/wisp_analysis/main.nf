@@ -58,7 +58,7 @@ workflow WISP_ANALYSIS {
             if (targeted_mode) {
                 runnable = primary_purple_dir && longitudinal_sage_append_dir
             } else {
-                runnable = primary_purple_dir && longitudinal_sage_append_dir && longitudinal_cobalt_dir
+                runnable = primary_purple_dir && primary_amber_dir && longitudinal_sage_append_dir && longitudinal_amber_dir && longitudinal_cobalt_dir
             }
 
             runnable: runnable
