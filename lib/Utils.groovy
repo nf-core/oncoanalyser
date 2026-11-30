@@ -385,17 +385,6 @@ class Utils {
                     }
                 }
 
-                // For purity estimation with WISP, require primary normal DNA BAM when an AMBER directory is provided
-                def meta_tumor_dna = meta.getOrDefault([Constants.SampleType.TUMOR, Constants.SequenceType.DNA], [:])
-                def longitudinal = meta_tumor_dna.containsKey('longitudinal_sample_id')
-                def has_amber_dir = meta_tumor_dna.containsKey(Constants.FileType.AMBER_DIR)
-                def has_normal_dna_bam = Utils.hasNormalDnaBam(meta) || Utils.hasNormalDnaReduxInput(meta)
-
-                if (longitudinal && has_amber_dir && ! has_normal_dna_bam) {
-                    log.error "AMBER input was provided without the required primary normal DNA BAM for ${meta.group_id}"
-                    Nextflow.exit(1)
-                }
-
                 return meta
             }
 
@@ -501,6 +490,26 @@ class Utils {
             if (Utils.hasNormalDna(meta) && ! Utils.hasTumorDna(meta)) {
                 log.error "found only normal DNA input for ${meta.group_id} but germline only analysis is not supported"
                 Nextflow.exit(1)
+            }
+
+            // Purity estimate mode input requirements
+            if (run_config.mode == Constants.RunMode.PURITY_ESTIMATE) {
+                def meta_tumor_dna = meta.getOrDefault([Constants.SampleType.TUMOR, Constants.SequenceType.DNA], [:])
+
+                def has_longitudinal_sample = meta_tumor_dna.containsKey('longitudinal_sample_id')
+                def has_primary_amber_dir = Utils.hasExistingInput(meta, Constants.INPUT.AMBER_DIR)
+                def has_primary_normal_dna = Utils.hasNormalDna(meta)
+                def wgts_mode = Utils.getEnumFromString(params.purity_estimate_mode, Constants.RunMode) == Constants.RunMode.WGTS
+
+                if (! has_longitudinal_sample) {
+                    log.error "purity estimate mode requires a longitudinal tumor DNA sample for ${meta.group_id}"
+                    Nextflow.exit(1)
+                }
+
+                if (wgts_mode && (! has_primary_amber_dir || ! has_primary_normal_dna)) {
+                    log.error "WGTS purity estimate mode requires the primary tumor AMBER directory and primary normal DNA input for ${meta.group_id}"
+                    Nextflow.exit(1)
+                }
             }
 
             // Enforce unique samples names within groups

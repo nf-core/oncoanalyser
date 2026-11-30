@@ -22,10 +22,6 @@ input:
   - primary_amber_dir:
       type: directory
       description: AMBER directory of the primary sample
-  - primary_normal_aln:
-      type: file
-      description: Primary normal alignment file
-      pattern: "*.{bam,ram}"
   - longitudinal_redux_dir:
       type: directory
       description: Longitudinal REDUX directory
