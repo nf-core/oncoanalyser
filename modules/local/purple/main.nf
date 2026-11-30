@@ -19,8 +19,6 @@ process PURPLE {
     val genome_ver
     path genome_fai
     path genome_dict
-    path sage_known_hotspots_somatic
-    path sage_known_hotspots_germline
     path driver_gene_panel
     path ensembl_data_resources
     path germline_amp_del_freq
@@ -48,7 +46,6 @@ process PURPLE {
     def pave_germline_dir_arg = pave_germline_dir ? "-pave_germline_dir ${pave_germline_dir}" : ''
     def redux_tumor_dir_arg = redux_tumor_tsvs ? '-redux_tumor_dir redux_tumor_tsvs/' : ''
 
-    def sage_known_hotspots_germline_arg = sage_known_hotspots_germline ? "-germline_hotspots ${sage_known_hotspots_germline}" : ''
     def germline_amp_del_freq_file_arg = germline_amp_del_freq ? "-germline_amp_del_freq_file ${germline_amp_del_freq}" : ''
 
     def target_regions_bed_arg = target_regions_bed ? "-target_regions_bed ${target_regions_bed}" : ''
@@ -69,8 +66,6 @@ process PURPLE {
         -ref_genome_version ${genome_ver} \\
         -driver_gene_panel ${driver_gene_panel} \\
         -ensembl_data_dir ${ensembl_data_resources} \\
-        -somatic_hotspots ${sage_known_hotspots_somatic} \\
-        ${sage_known_hotspots_germline_arg} \\
         ${target_regions_bed_arg} \\
         ${germline_amp_del_freq_file_arg} \\
         -circos \$(which circos) \\

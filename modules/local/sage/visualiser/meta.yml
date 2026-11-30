@@ -70,7 +70,7 @@ input:
   - sage_known_hotspots_somatic:
       type: file
       description: SAGE somatic known hotspots file
-      pattern: "*.{vcf.gz}"
+      pattern: "*.{tsv.gz}"
   - sage_highconf_regions:
       type: file
       description: SAGE high confidence regions file

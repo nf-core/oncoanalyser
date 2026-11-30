@@ -20,8 +20,6 @@ workflow PURPLE_CALLING {
     genome_version               // channel: [mandatory] genome version
     genome_fai                   // channel: [mandatory] /path/to/genome_fai
     genome_dict                  // channel: [mandatory] /path/to/genome_dict
-    sage_known_hotspots_somatic  // channel: [mandatory] /path/to/sage_known_hotspots_somatic
-    sage_known_hotspots_germline // channel: [optional]  /path/to/sage_known_hotspots_germline
     driver_gene_panel            // channel: [mandatory] /path/to/driver_gene_panel
     ensembl_data_resources       // channel: [mandatory] /path/to/ensembl_data_resources/
     germline_amp_del_freq        // channel: [optional]  /path/to/germline_amp_del_freq
@@ -88,8 +86,6 @@ workflow PURPLE_CALLING {
         genome_version,
         genome_fai,
         genome_dict,
-        sage_known_hotspots_somatic,
-        sage_known_hotspots_germline,
         driver_gene_panel,
         ensembl_data_resources,
         germline_amp_del_freq,
