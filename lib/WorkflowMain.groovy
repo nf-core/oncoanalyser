@@ -381,24 +381,24 @@ class WorkflowMain {
                 Nextflow.exit(1)
             }
 
-            // Require msi_model_error_rates in panel data for non-Illumina sequencing platforms since the default is Illumina specific
-            def sequencing_platform = Utils.getEnumFromString(params.sequencing_platform, Constants.SequencingPlatform)
-            if (sequencing_platform != Constants.SequencingPlatform.ILLUMINA && ! panel_data_paths['msi_model_error_rates']) {
+            def not_illumina = Utils.getEnumFromString(params.sequencing_platform, Constants.SequencingPlatform) != Constants.SequencingPlatform.ILLUMINA
+
+            // Built-in TSO500 panel resources are Illumina specific
+            if (not_illumina && params.panel.toLowerCase() == 'tso500') {
                 log.error "\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n" +
-                    "  The sequencing platform is ${params.sequencing_platform} but the required\n" +
-                    "  'msi_model_error_rates' data path was not configured in the panel data paths for\n" +
-                    "  panel ${params.panel.toLowerCase()} (${params.genome_version}).\n" +
+                    "  The sequencing platform is ${params.sequencing_platform} but the built-in TSO500\n" +
+                    "  panel resources are Illumina specific. Use a custom panel with resources\n" +
+                    "  generated for the ${params.sequencing_platform} sequencing platform.\n" +
                     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
                 Nextflow.exit(1)
             }
 
-            // The built-in TSO500 panel is an Illumina assay with Illumina-specific panel resources
-            if (params.panel.toLowerCase() == 'tso500' && sequencing_platform != Constants.SequencingPlatform.ILLUMINA) {
+            // Default msi_model_error_rates is Illumina specific
+            if (not_illumina && ! panel_data_paths['msi_model_error_rates']) {
                 log.error "\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n" +
-                    "  The built-in TSO500 panel is an Illumina assay and its panel resources are\n" +
-                    "  Illumina-specific, so it cannot be used with sequencing platform\n" +
-                    "  ${params.sequencing_platform}.\n" +
-                    "  Select the Illumina platform or create a custom panel for this platform.\n" +
+                    "  Sequencing platform ${params.sequencing_platform} has no default\n" +
+                    "  'msi_model_error_rates'. Configure the path explicitly in the panel data\n" +
+                    "  paths for panel ${params.panel.toLowerCase()} (${params.genome_version}).\n" +
                     "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
                 Nextflow.exit(1)
             }
