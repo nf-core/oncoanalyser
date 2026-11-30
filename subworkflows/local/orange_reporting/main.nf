@@ -8,7 +8,6 @@ workflow ORANGE_REPORTING {
     take:
     // Sample data
     ch_sage_dir_somatic             // channel: [mandatory] [ meta, sage_dir ]
-    ch_sage_dir_germline            // channel: [mandatory] [ meta, sage_dir ]
     ch_sage_plot_dir_somatic        // channel: [mandatory] [ meta, sage_visualiser_dir ]
     ch_sage_append_dir              // channel: [mandatory] [ meta, sage_append_dir ]
     ch_purple_dir                   // channel: [mandatory] [ meta, purple_dir ]
@@ -37,29 +36,27 @@ workflow ORANGE_REPORTING {
     // Mapping for semantic input retrieval
     input_indexes = [
         'sage_dir_somatic':             0,
-        'sage_dir_germline':            1,
-        'sage_plot_dir_somatic':        2,
-        'sage_append_dir':              3,
-        'purple_dir':                   4,
-        'qsee_dir':                     5,
-        'linx_annotation_dir_somatic':  6,
-        'linx_plot_dir_somatic':        7,
-        'linx_annotation_dir_germline': 8,
-        'viridian_dir':                 9,
-        'chord_dir':                    10,
-        'sigs_dir':                     11,
-        'lilac_dir':                    12,
-        'cuppa_dir':                    13,
-        'peach_dir':                    14,
-        'isofox_dir':                   15,
+        'sage_plot_dir_somatic':        1,
+        'sage_append_dir':              2,
+        'purple_dir':                   3,
+        'qsee_dir':                     4,
+        'linx_annotation_dir_somatic':  5,
+        'linx_plot_dir_somatic':        6,
+        'linx_annotation_dir_germline': 7,
+        'viridian_dir':                 8,
+        'chord_dir':                    9,
+        'sigs_dir':                     10,
+        'lilac_dir':                    11,
+        'cuppa_dir':                    12,
+        'peach_dir':                    13,
+        'isofox_dir':                   14,
     ]
 
     // Select input sources then sort
-    // channel: runnable: [meta, sage_dir_somatic, sage_dir_germline, sage_visualiser_dir_somatic, sage_append_dir, purple_dir, qsee_dir, linx_annotation_dir_somatic, linx_plot_dir_somatic, linx_annotation_dir_germline, viridian_dir, chord_dir, sigs_dir, lilac_dir, cuppa_dir, peach_dir, isofox_dir ]
+    // channel: runnable: [meta, sage_dir_somatic, sage_visualiser_dir_somatic, sage_append_dir, purple_dir, qsee_dir, linx_annotation_dir_somatic, linx_plot_dir_somatic, linx_annotation_dir_germline, viridian_dir, chord_dir, sigs_dir, lilac_dir, cuppa_dir, peach_dir, isofox_dir ]
     // channel: skip: [ meta ]
     ch_inputs_sorted = WorkflowOncoanalyser.groupByMeta(
         ch_sage_dir_somatic,
-        ch_sage_dir_germline,
         ch_sage_plot_dir_somatic,
         ch_sage_append_dir,
         ch_purple_dir,
@@ -86,7 +83,6 @@ workflow ORANGE_REPORTING {
             return [
                 meta,
                 Utils.selectCurrentOrExisting(inputs[input_indexes['sage_dir_somatic']],             meta, Constants.INPUT.SAGE_DIR_TUMOR),
-                Utils.selectCurrentOrExisting(inputs[input_indexes['sage_dir_germline']],            meta, Constants.INPUT.SAGE_DIR_NORMAL),
                 Utils.selectCurrentOrExisting(inputs[input_indexes['sage_plot_dir_somatic']],        meta, Constants.INPUT.SAGE_PLOT_DIR_TUMOR),
                 Utils.selectCurrentOrExisting(inputs[input_indexes['sage_append_dir']],              meta, Constants.INPUT.SAGE_APPEND_DIR_TUMOR),
                 Utils.selectCurrentOrExisting(inputs[input_indexes['purple_dir']],                   meta, Constants.INPUT.PURPLE_DIR),
@@ -123,7 +119,7 @@ workflow ORANGE_REPORTING {
         }
 
     // Create process input channel
-    // channel: [meta_orange, sage_dir_somatic, sage_dir_germline, sage_visualiser_dir_somatic, sage_append_dir, purple_dir, qsee_dir, linx_annotation_dir_somatic, linx_plot_dir_somatic, linx_annotation_dir_germline, viridian_dir, chord_dir, sigs_dir, lilac_dir, cuppa_dir, peach_dir, isofox_dir ]
+    // channel: [meta_orange, sage_dir_somatic, sage_visualiser_dir_somatic, sage_append_dir, purple_dir, qsee_dir, linx_annotation_dir_somatic, linx_plot_dir_somatic, linx_annotation_dir_germline, viridian_dir, chord_dir, sigs_dir, lilac_dir, cuppa_dir, peach_dir, isofox_dir ]
     ch_orange_inputs = ch_inputs_sorted.runnable
         .map { d ->
 
@@ -140,7 +136,7 @@ workflow ORANGE_REPORTING {
             def inputs_selected = inputs.clone()
 
             // Require all normal DNA inputs to be present else clear them
-            def dna_normal_input_keys = ['sage_dir_germline', 'linx_annotation_dir_germline']
+            def dna_normal_input_keys = ['linx_annotation_dir_germline']
             def has_dna_normal = dna_normal_input_keys.every { k -> def i = input_indexes[k]; return inputs[i] }
 
             // NOTE(SW): guards against inputs where no germline smlv are called; relevant to minifed data
@@ -182,7 +178,6 @@ workflow ORANGE_REPORTING {
             return [
                 meta_orange,
                 inputs_selected[input_indexes['sage_dir_somatic']],
-                inputs_selected[input_indexes['sage_dir_germline']],
                 inputs_selected[input_indexes['sage_plot_dir_somatic']],
                 inputs_selected[input_indexes['sage_append_dir']],
                 inputs_selected[input_indexes['purple_dir']],

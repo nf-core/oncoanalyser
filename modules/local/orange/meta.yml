@@ -17,9 +17,6 @@ input:
   - sage_dir_somatic:
       type: directory
       description: SAGE somatic output directory
-  - sage_dir_germline:
-      type: directory
-      description: SAGE germline output directory (optional)
   - sage_plot_dir_somatic:
       type: file
       description: SAGE somatic plot directory

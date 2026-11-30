@@ -10,7 +10,6 @@ process ORANGE {
     input:
     tuple val(meta),
         path(sage_dir_somatic, stageAs: 'sage_somatic'),
-        path(sage_dir_germline, stageAs: 'sage_germline'),
         path(sage_plot_dir_somatic),
         path(sage_append_dir),
         path(purple_dir),
@@ -60,7 +59,6 @@ process ORANGE {
     def primary_tumor_location_arg = meta.cancer_type ? "-primary_tumor_location ${meta.cancer_type}" : ''
 
     def reference_arg = meta.containsKey('normal_dna_id') ? "-reference ${meta.normal_dna_id}" : ''
-    def sage_germline_dir_arg = sage_dir_germline ? "-sage_germline_dir ${sage_dir_germline}" : ''
     def linx_germline_dir_arg = linx_annotation_dir_germline ? "-linx_germline_dir ${linx_annotation_dir_germline}" : ''
 
     def sage_plot_dir_arg = sage_plot_dir_somatic ? "-sage_plot_dir ${sage_plot_dir_somatic}" : ''
@@ -105,7 +103,6 @@ process ORANGE {
         -linx_plot_dir ${linx_plot_dir_reportable_somatic}/ \\
         \\
         ${reference_arg} \\
-        ${sage_germline_dir_arg} \\
         ${linx_germline_dir_arg} \\
         \\
         ${sage_plot_dir_arg} \\
