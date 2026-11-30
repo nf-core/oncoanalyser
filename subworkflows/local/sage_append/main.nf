@@ -52,7 +52,7 @@ workflow SAGE_APPEND {
 
                 def tumor_rna_id = Utils.getTumorRnaSampleName(meta)
                 redux_dir_selected = Utils.selectCurrentOrExisting(redux_dir, meta, Constants.INPUT.REDUX_DIR_RNA)
-                redux_tsvs = []
+                redux_tsvs = Utils.getReduxTsvs(tumor_rna_id, redux_dir_selected)
 
                 append_sample_id = tumor_rna_id
                 output_file_id   = primary_tumor_dna_id
