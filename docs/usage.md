@@ -724,16 +724,17 @@ The primary sample must first have been run in either [**WGTS**](#whole-genome--
 
 Purity estimate of the longitudinal sample can likewise be run in two modes:
 
-- `--purity_estimate_mode wgts`: relies on SNVs, CNVs, and optionally LOH
+- `--purity_estimate_mode wgts`: relies on SNVs, CNVs, and LOH
 - `--purity_estimate_mode targeted`: relies on SNVs only
 
-The minimal inputs required are:
+The inputs required in both modes are:
 
-- Alignments or REDUX alignments from the **longitudinal tumor** sample
+- FASTQ or alignments from the **longitudinal tumor** sample
 - PURPLE directory from a **primary tumor+normal** pipeline run (the PURPLE VCF must have tumor and normal samples in the genotype fields)
 
 In the samplesheet the longitudinal sample must have `longitudinal_sample` set in the info field, for example a minimal
-samplesheet starting from a primary sample PURPLE directory and longitudinal sample REDUX directory:
+`--purity_estimate_mode targeted` samplesheet starting from a primary sample PURPLE directory and longitudinal sample
+REDUX directory:
 
 ```csv title="samplesheet.purity_estimate.redux_dir.csv"
 group_id,subject_id,sample_id,sample_type,sequence_type,filetype,info,filepath
@@ -749,14 +750,14 @@ PATIENT1,PATIENT1,PATIENT1-T,tumor,dna,purple_dir,,/path/to/PATIENT1-T/purple/
 PATIENT1,PATIENT1,PATIENT1-L,tumor,dna,fastq,longitudinal_sample;library_id:PATIENT1-L_library;lane:001,/path/to/PATIENT1-L.R1.fastq.gz;/path/to/PATIENT1-L.R2.fastq.gz
 ```
 
-In `--purity_estimate_mode wgts`, to use LOH for purity estimation, you can optionally provide:
+`--purity_estimate_mode wgts` additionally requires:
 
-- AMBER directory from the **primary tumor** sample **AND**
-- REDUX alignments from the **primary normal** sample
+- AMBER directory from the **primary tumor** sample
+- FASTQ or alignments from the **primary normal** sample
 
 For example:
 
-```csv title="samplesheet.purity_estimate.with_amber.csv"
+```csv title="samplesheet.purity_estimate.wgts.csv"
 group_id,subject_id,sample_id,sample_type,sequence_type,filetype,info,filepath
 PATIENT1,PATIENT1,PATIENT1-N,normal,dna,redux_dir,,/path/to/redux_PATIENT1-N/
 PATIENT1,PATIENT1,PATIENT1-T,tumor,dna,purple_dir,,/path/to/PATIENT1-T/purple/
