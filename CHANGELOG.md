@@ -23,6 +23,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) 
   - Pass the normal sample ID in tumor/normal mode
   - Pass `-sequencing_type`
 - [330](https://github.com/nf-core/oncoanalyser/pull/330) - Fix `LINX_SOMATIC` stub output files
+- [372](https://github.com/nf-core/oncoanalyser/pull/372) - Release 3.0.1 (additional changes)
+  - Reject built-in TSO500 panel resources on non-Illumina sequencing platforms
 
 ### Software dependencies
 
