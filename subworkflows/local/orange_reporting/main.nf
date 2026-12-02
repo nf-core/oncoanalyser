@@ -200,7 +200,7 @@ workflow ORANGE_REPORTING {
         ch_orange_inputs,
         genome_version,
         disease_ontology,
-        '3.0.0 [oncoanalyser]',
+        '3.1.0 [oncoanalyser]',
         sequencing_platform,
         targeted_mode,
         panel,
