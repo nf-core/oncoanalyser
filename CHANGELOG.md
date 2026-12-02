@@ -3,7 +3,7 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and this project mostly adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [[3.0.1](https://github.com/nf-core/oncoanalyser/releases/tag/3.0.1)] Scarlet Finch - 2026-XX-XX
+## [[3.0.1](https://github.com/nf-core/oncoanalyser/releases/tag/3.0.1)] Scarlet Finch - 2026-12-02
 
 - [368](https://github.com/nf-core/oncoanalyser/pull/368) - Update HMF reference data bundles to 3.0.1--3
 - [367](https://github.com/nf-core/oncoanalyser/pull/367) - Fixes minor errors in MultiQC plugin tool and process
