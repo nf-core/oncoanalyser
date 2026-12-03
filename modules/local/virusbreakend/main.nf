@@ -28,7 +28,7 @@ process VIRUSBREAKEND {
     script:
     def args = task.ext.args ?: ''
 
-    def xmx_mod = task.ext.xmx_mod ?: 0.95
+    def xmx_mod = task.ext.xmx_mod ?: 0.75
 
     """
     # Symlink indices next to assembly FASTA
