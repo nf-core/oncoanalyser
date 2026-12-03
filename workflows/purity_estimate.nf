@@ -50,7 +50,6 @@ workflow PURITY_ESTIMATE {
 
     def ref_data = PREPARE_REFERENCE.out
     def hmf_data = PREPARE_REFERENCE.out.hmf_data
-    def panel_data = PREPARE_REFERENCE.out.panel_data
 
     //
     // SUBWORKFLOW: Run read alignment to generate BAMs
@@ -70,13 +69,13 @@ workflow PURITY_ESTIMATE {
 
         // channel: [ meta, fastq_info, fastq_fwd, fastq_rev ]
         ch_align_dna_input = channel.empty()
-        if (params.fastp_umi_enabled || params.fastq_tools_umi_enabled) {
+        if (params.fastp_umi_enabled) {
 
             READ_UMI_PROCESSING(
                 ch_inputs,
                 ch_fastq_dna,
                 ch_inputs.map { meta -> [meta, [:], [], []] },  // ch_rna_fastq
-                panel_data.known_umis,
+                [],  // known_umis
                 params.fastp_umi_enabled,
                 params.fastp_umi_location,
                 params.fastp_umi_length,
@@ -255,6 +254,7 @@ workflow PURITY_ESTIMATE {
             ch_sage_somatic_append_out,
             ref_data.genome_fasta,
             ref_data.genome_fai,
+            params.sequencing_platform,
             targeted_mode,
         )
 
