@@ -75,6 +75,10 @@ input:
       type: file
       description: SAGE high confidence regions file
       pattern: "*.{bed.gz}"
+  - driver_gene_panel:
+      type: file
+      description: Driver gene panel file
+      pattern: "*.{tsv}"
   - ensembl_data_resources:
       type: directory
       description: HMF ensembl data resources directory

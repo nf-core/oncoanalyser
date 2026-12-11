@@ -21,6 +21,7 @@ workflow SAGE_PLOTTING {
     sage_pon                    // channel: [mandatory] /path/to/sage_pon
     sage_known_hotspots_somatic // channel: [mandatory] /path/to/sage_known_hotspots_somatic
     sage_highconf_regions       // channel: [mandatory] /path/to/sage_highconf_regions
+    driver_gene_panel           // channel: [mandatory] /path/to/driver_gene_panel
     ensembl_data_resources      // channel: [mandatory] /path/to/ensembl_data_resources/
 
     // Params
@@ -123,6 +124,7 @@ workflow SAGE_PLOTTING {
         sage_pon,
         sage_known_hotspots_somatic,
         sage_highconf_regions,
+        driver_gene_panel,
         ensembl_data_resources,
         targeted_mode,
     )

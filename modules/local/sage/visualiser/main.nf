@@ -27,6 +27,7 @@ process SAGE_VISUALISER {
     path sage_pon
     path sage_known_hotspots_somatic
     path sage_highconf_regions
+    path driver_gene_panel
     path ensembl_data_resources
     val targeted_mode
 
@@ -70,6 +71,7 @@ process SAGE_VISUALISER {
         -ref_genome ${genome_fasta} \\
         -ref_genome_version ${genome_ver} \\
         -hotspots ${sage_known_hotspots_somatic} \\
+        -driver_gene_panel ${driver_gene_panel} \\
         -high_confidence_bed ${sage_highconf_regions} \\
         -ensembl_data_dir ${ensembl_data_resources} \\
         ${include_mt_arg} \\

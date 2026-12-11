@@ -568,6 +568,7 @@ workflow TARGETED {
             hmf_data_seq_platform.sage_pon,
             hmf_data.sage_known_hotspots_somatic,
             hmf_data.sage_highconf_regions,
+            driver_gene_panel,
             hmf_data.ensembl_data_resources,
             true,  // targeted_mode
         )
