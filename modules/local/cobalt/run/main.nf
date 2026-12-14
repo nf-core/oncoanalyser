@@ -75,6 +75,7 @@ process COBALT {
     """
     mkdir -p cobalt/
 
+    touch cobalt/cobalt.version
     touch cobalt/${meta.tumor_id}.cobalt.gc.median.tsv
     touch cobalt/${meta.tumor_id}.cobalt.ratio.pcf
     echo | gzip > cobalt/${meta.tumor_id}.cobalt.ratio.tsv.gz

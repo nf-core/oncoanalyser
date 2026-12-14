@@ -78,6 +78,7 @@ process AMBER {
     """
     mkdir -p amber/
 
+    touch amber/amber.version
     touch amber/${meta.tumor_id}.amber.baf.pcf
     echo | gzip > amber/${meta.tumor_id}.amber.baf.tsv.gz
     touch amber/${meta.tumor_id}.amber.contamination.tsv
