@@ -131,6 +131,7 @@ class WorkflowMain {
         if (! params.containsKey('panel')) params.panel = null
         if (! params.containsKey('ref_data_genome_alt')) params.ref_data_genome_alt = null
         if (! params.containsKey('ref_data_panel_data_path')) params.ref_data_panel_data_path = null
+        if (! params.containsKey('isofox_read_length')) params.isofox_read_length = null
 
         // Additionally set selected parameters with false-ish truthy values to avoid passing null values as inputs
         if (! params.containsKey('fastp_umi_enabled')) params.fastp_umi_enabled = false
