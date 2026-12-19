@@ -127,6 +127,7 @@ class WorkflowMain {
         if (! params.containsKey('panel')) params.panel = null
         if (! params.containsKey('ref_data_genome_alt')) params.ref_data_genome_alt = null
         if (! params.containsKey('ref_data_genome_gtf')) params.ref_data_genome_gtf = null
+        if (! params.containsKey('ref_data_genome_rrna_bed')) params.ref_data_genome_rrna_bed = null
         if (! params.containsKey('ref_data_panel_data_path')) params.ref_data_panel_data_path = null
 
         // Additionally set selected parameters with false-ish truthy values to avoid passing null values as inputs
@@ -508,6 +509,7 @@ class WorkflowMain {
 
             require_bwamem2_index: run_config.has_dna_fastq && run_config.stages.alignment,
             require_star_index: run_config.has_rna_fastq && run_config.stages.alignment,
+            require_rustqc_data: run_config.has_rna && run_config.stages.rustqc,
 
             require_gridss_index: run_config.has_dna && run_config.mode == Constants.RunMode.WGTS && run_config.stages.virusinterpreter,
             require_hmftools_data: true,
@@ -552,6 +554,10 @@ class WorkflowMain {
             ref_data_types += [Constants.RefDataType.PANEL]
         }
 
+        if (ref_data_types.contains(Constants.RefDataType.WTS)) {
+            ref_data_types += [Constants.RefDataType.RUSTQC]
+        }
+
         def require_fasta = ref_data_types.contains(Constants.RefDataType.FASTA)
         def require_fai = ref_data_types.contains(Constants.RefDataType.FAI)
         def require_dict = ref_data_types.contains(Constants.RefDataType.DICT)
@@ -563,6 +569,7 @@ class WorkflowMain {
         def require_gridss_index = ref_data_types.contains(Constants.RefDataType.GRIDSS_INDEX)
         def require_hmftools_data = ref_data_types.contains(Constants.RefDataType.HMFTOOLS)
         def require_panel_data = ref_data_types.contains(Constants.RefDataType.PANEL)
+        def require_rustqc_data = ref_data_types.contains(Constants.RefDataType.RUSTQC)
 
         if (require_panel_data) {
             if (! params.containsKey('panel') || params.panel == null) {
@@ -584,6 +591,7 @@ class WorkflowMain {
 
             require_bwamem2_index: require_bwamem2_index,
             require_star_index: require_star_index,
+            require_rustqc_data: require_rustqc_data,
 
             require_gridss_index: require_gridss_index,
             require_hmftools_data: require_hmftools_data,

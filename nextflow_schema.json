@@ -328,6 +328,11 @@
                     "description": "Path to reference genome GTF.",
                     "fa_icon": "far fa-file-code"
                 },
+                "ref_data_genome_rrna_bed": {
+                    "type": "string",
+                    "description": "Path to rRNA regions BED12 used by RustQC split_bam.",
+                    "fa_icon": "far fa-file-code"
+                },
                 "prepare_reference_only": {
                     "type": "boolean",
                     "description": "Set the pipeline to only prepare reference data.",

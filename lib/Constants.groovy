@@ -59,6 +59,7 @@ class Constants {
         IMG,
         PANEL,
         RNA_ALIGNMENT,
+        RUSTQC,
         STAR_INDEX,
     }
 
@@ -82,6 +83,7 @@ class Constants {
         PURPLE,
         QSEE,
         REDUX,
+        RUSTQC,
         SAGE,
         SAGE_APPEND,
         SAGE_VISUALISER,

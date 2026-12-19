@@ -1,0 +1,52 @@
+Changes in component 'nf-core/rustqc'
+'modules/nf-core/rustqc/environment.yml' is unchanged
+Changes in 'rustqc/meta.yml':
+--- modules/nf-core/rustqc/meta.yml
++++ modules/nf-core/rustqc/meta.yml
+@@ -156,6 +156,29 @@
+           description: bigWig coverage tracks (combined, plus forward and reverse for stranded libraries)
+           pattern: "${prefix}/bigwig/*.bigWig"
+           ontologies: []
++  rustqc_dir:
++    - - meta:
++          type: map
++          description: |
++            Groovy Map containing sample information
++            e.g. [ id:'test', single_end:false ]
++      - "${prefix}/":
++          type: directory
++          description: RustQC output directory
++          pattern: "${prefix}/"
++  command_files:
++    - - meta:
++          type: map
++          description: |
++            Groovy Map containing sample information
++            e.g. [ id:'test', single_end:false ]
++      - rustqc:
++          type: string
++          description: Tool name
++      - ".command.*":
++          type: file
++          description: Nextflow task command files
++          pattern: ".command.*"
+   versions_rustqc:
+     - - ${task.process}:
+           type: string
+Changes in 'rustqc/main.nf':
+--- modules/nf-core/rustqc/main.nf
++++ modules/nf-core/rustqc/main.nf
+@@ -24,6 +24,8 @@
+     tuple val(meta), path("${prefix}/rseqc/split_bam/*.split_bam.txt"),                                 emit: split_bam, optional: true
+     tuple val(meta), path("${prefix}/qualimap/**"),                                                     emit: qualimap, optional: true
+     tuple val(meta), path("${prefix}/bigwig/*.bigWig"),                                                 emit: bigwig, optional: true
++    tuple val(meta), path("${prefix}/"),                                                                topic: rustqc_dir
++    tuple val(meta), val('rustqc'), path('.command.*'),                                                 topic: command_files
+     tuple val("${task.process}"), val('rustqc'), eval("rustqc --version 2>&1 | sed -n '1s/rustqc //; 1s/ .*//p'"),  emit: versions_rustqc, topic: versions
+
+     when:
+'modules/nf-core/rustqc/tests/main.nf.test.snap' is unchanged
+'modules/nf-core/rustqc/tests/nextflow.config' is unchanged
+'modules/nf-core/rustqc/tests/split_bam.config' is unchanged
+'modules/nf-core/rustqc/tests/main.nf.test' is unchanged
+************************************************************

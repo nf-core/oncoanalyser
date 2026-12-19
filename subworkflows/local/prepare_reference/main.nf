@@ -23,6 +23,8 @@ include { WRITE_REFERENCE_DATA as WRITE_IMG             } from '../../../modules
 include { WRITE_REFERENCE_DATA as WRITE_BWA_INDEX       } from '../../../modules/local/custom/write_reference_data/main'
 include { WRITE_REFERENCE_DATA as WRITE_GRIDSS_INDEX    } from '../../../modules/local/custom/write_reference_data/main'
 include { WRITE_REFERENCE_DATA as WRITE_STAR_INDEX      } from '../../../modules/local/custom/write_reference_data/main'
+include { WRITE_REFERENCE_DATA as WRITE_GTF             } from '../../../modules/local/custom/write_reference_data/main'
+include { WRITE_REFERENCE_DATA as WRITE_RRNA_BED        } from '../../../modules/local/custom/write_reference_data/main'
 include { WRITE_REFERENCE_DATA as WRITE_HMF_DATA        } from '../../../modules/local/custom/write_reference_data/main'
 include { WRITE_REFERENCE_DATA as WRITE_PANEL_DATA      } from '../../../modules/local/custom/write_reference_data/main'
 
@@ -177,6 +179,22 @@ workflow PREPARE_REFERENCE {
     }
 
     //
+    // Set GTF and rRNA BED used by RustQC
+    //
+    ch_genome_gtf = channel.value([])
+    ch_genome_rrna_bed = channel.value([])
+    if (prep_config.require_rustqc_data) {
+
+        if (params.ref_data_genome_gtf) {
+            ch_genome_gtf = channel.value(file(params.ref_data_genome_gtf, checkIfExists: true))
+        }
+
+        if (params.ref_data_genome_rrna_bed) {
+            ch_genome_rrna_bed = channel.value(file(params.ref_data_genome_rrna_bed, checkIfExists: true))
+        }
+    }
+
+    //
     // Set HMF reference data, unpack if required
     //
     ch_hmf_data = channel.empty()
@@ -254,6 +272,8 @@ workflow PREPARE_REFERENCE {
         WRITE_BWA_INDEX(ch_genome_bwamem2_index)
         WRITE_GRIDSS_INDEX(ch_genome_gridss_index)
         WRITE_STAR_INDEX(ch_genome_star_index)
+        WRITE_GTF(ch_genome_gtf.filter { f -> f })
+        WRITE_RRNA_BED(ch_genome_rrna_bed.filter { f -> f })
 
         WRITE_HMF_DATA(ch_hmf_data.map { f -> getDataBaseDirectory(f) })
         WRITE_PANEL_DATA(ch_panel_data.map { f -> getDataBaseDirectory(f) })
@@ -271,6 +291,8 @@ workflow PREPARE_REFERENCE {
     genome_bwamem2_index = ch_genome_bwamem2_index.first() // path: genome_bwa-mem2_index
     genome_gridss_index  = ch_genome_gridss_index.first()  // path: genome_gridss_index
     genome_star_index    = ch_genome_star_index.first()    // path: genome_star_index
+    genome_gtf           = ch_genome_gtf                   // path: genome_gtf (or [] when not set)
+    genome_rrna_bed      = ch_genome_rrna_bed              // path: genome_rrna_bed (or [] when not set)
     genome_version       = ch_genome_version               // val:  genome_version
 
     hmf_data             = ch_hmf_data                     // map:  HMF data paths

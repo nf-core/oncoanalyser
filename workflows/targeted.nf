@@ -25,6 +25,7 @@ include { READ_ALIGNMENT_DNA       } from '../subworkflows/local/read_alignment_
 include { READ_ALIGNMENT_RNA       } from '../subworkflows/local/read_alignment_rna'
 include { READ_UMI_PROCESSING      } from '../subworkflows/local/read_umi_processing'
 include { REDUX_PROCESSING         } from '../subworkflows/local/redux_processing'
+include { RUSTQC_METRICS           } from '../subworkflows/local/rustqc_metrics'
 include { SAGE_APPEND              } from '../subworkflows/local/sage_append'
 include { SAGE_CALLING             } from '../subworkflows/local/sage_calling'
 include { SAGE_PLOTTING            } from '../subworkflows/local/sage_plotting'
@@ -267,6 +268,28 @@ workflow TARGETED {
     } else {
 
         ch_isofox_out = ch_inputs.map { meta -> [meta, []] }
+
+    }
+
+    //
+    // SUBWORKFLOW: Run RustQC to collect RNA QC metrics
+    //
+    // channel: [ meta, rustqc_dir ]
+    ch_rustqc_out = channel.empty()
+    if (run_config.stages.rustqc && (params.ref_data_genome_gtf || params.ref_data_genome_rrna_bed)) {
+
+        RUSTQC_METRICS(
+            ch_inputs,
+            ch_align_rna_tumor_out,
+            ref_data.genome_gtf,
+            ref_data.genome_rrna_bed,
+        )
+
+        ch_rustqc_out = ch_rustqc_out.mix(RUSTQC_METRICS.out.rustqc_dir)
+
+    } else {
+
+        ch_rustqc_out = ch_inputs.map { meta -> [meta, []] }
 
     }
 
@@ -772,6 +795,7 @@ workflow TARGETED {
             ch_amber_out,
             ch_purple_out,
             ch_align_rna_qc_tumor_out,
+            ch_rustqc_out,
             ch_collated_versions,
             params.multiqc_config,
             params.multiqc_methods_description,

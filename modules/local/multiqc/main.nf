@@ -76,6 +76,12 @@ process MULTIQC {
         --module hmftools_bamtools \\
         --module hmftools_purple \\
         --module hmftools_rna \\
+        --module featurecounts \\
+        --module rseqc \\
+        --module qualimap \\
+        --module preseq \\
+        --module samtools \\
+        --module custom_content \\
         --case_information_fp manifest.csv \\
         other/ \\
         sample/
