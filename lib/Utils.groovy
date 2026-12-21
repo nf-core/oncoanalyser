@@ -402,6 +402,7 @@ class Utils {
             params.ref_data_genome_fasta,
             params.ref_data_genome_gridss_index,
             params.ref_data_genome_gtf,
+            params.ref_data_genome_rrna_bed,
             params.ref_data_genome_star_index,
         ]
 

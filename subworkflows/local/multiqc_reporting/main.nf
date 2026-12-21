@@ -17,6 +17,7 @@ workflow MULTIQC_REPORTING {
     ch_amber_dir              // channel: [mandatory] [ meta, amber_dir ]
     ch_purple_dir             // channel: [mandatory] [ meta, purple_dir ]
     ch_align_rna_qc_tumor_out // channel: [mandatory] [ meta, star_log, rna_md_metrics ]
+    ch_rustqc_dir             // channel: [mandatory] [ meta, rustqc_dir ]
 
     // Other
     ch_collated_versions      // channel: [mandatory] [ collated_versions.yml ]
@@ -26,15 +27,16 @@ workflow MULTIQC_REPORTING {
 
     main:
     // Select input sources then sort
-    // channel: [ meta, bamtools_tumor_dir, bamtools_normal_dir, amber_dir, purple_dir, star_log, rna_md_metrics ]
+    // channel: [ meta, bamtools_tumor_dir, bamtools_normal_dir, amber_dir, purple_dir, star_log, rna_md_metrics, rustqc_dir ]
     ch_inputs_sorted = WorkflowOncoanalyser.groupByMeta(
         ch_bamtools_dir_tumor,
         ch_bamtools_dir_normal,
         ch_amber_dir,
         ch_purple_dir,
         ch_align_rna_qc_tumor_out,
+        ch_rustqc_dir,
     )
-        .map { meta, bamtools_dir_tumor, bamtools_dir_normal, amber_dir, purple_dir, star_log, rna_md_metrics ->
+        .map { meta, bamtools_dir_tumor, bamtools_dir_normal, amber_dir, purple_dir, star_log, rna_md_metrics, rustqc_dir ->
 
             // NOTE(SW): will not implement ability for user to provide RNA alignment QC metrics
 
@@ -46,12 +48,13 @@ workflow MULTIQC_REPORTING {
                 Utils.selectCurrentOrExisting(purple_dir, meta, Constants.INPUT.PURPLE_DIR),
                 star_log,
                 rna_md_metrics,
+                rustqc_dir,
             ]
 
         }
-        .branch { meta, bamtools_dir_tumor, bamtools_dir_normal, amber_dir, purple_dir, star_log, rna_md_metrics ->
+        .branch { meta, bamtools_dir_tumor, bamtools_dir_normal, amber_dir, purple_dir, star_log, rna_md_metrics, rustqc_dir ->
 
-            runnable: bamtools_dir_tumor || bamtools_dir_normal || amber_dir || purple_dir || star_log || rna_md_metrics
+            runnable: bamtools_dir_tumor || bamtools_dir_normal || amber_dir || purple_dir || star_log || rna_md_metrics || rustqc_dir
             skip: true
                 return meta
         }

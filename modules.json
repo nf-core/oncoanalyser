@@ -23,6 +23,12 @@
                         "installed_by": ["modules"],
                         "patch": "modules/nf-core/gatk4/markduplicates/gatk4-markduplicates.diff"
                     },
+                    "rustqc": {
+                        "branch": "master",
+                        "git_sha": "dc8198c6298d209b8e82d4c37f554752fe75bdc9",
+                        "installed_by": ["modules"],
+                        "patch": "modules/nf-core/rustqc/rustqc.diff"
+                    },
                     "samtools/dict": {
                         "branch": "master",
                         "git_sha": "b13f07be4c508d6ff6312d354d09f2493243e208",
