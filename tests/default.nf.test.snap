@@ -482,20 +482,6 @@
                 "subject_a.tumor.linx.vis_protein_domain.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "subject_a.tumor.linx.vis_segments.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "subject_a.tumor.linx.vis_sv_data.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.alt_splice_junc_unfiltered.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.isf.alt_splice_junc.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.isf.gene_data.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.isf.summary.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.isf.transcript_data.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.lilac.candidates.coverage.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.lilac.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.germline.breakend.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.germline.clusters.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.germline.disruption.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.germline.driver.catalog.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.germline.links.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.germline.svs.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
-                ".stub:md5,d41d8cd98f00b204e9800998ecf8427e",
                 ".stub:md5,d41d8cd98f00b204e9800998ecf8427e",
                 ".stub:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "subject_a.tumor.isf.neoepitope.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -561,10 +547,10 @@
                 "subject_a.tumor.virus.annotated.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
             ]
         ],
-        "timestamp": "2026-12-14T10:04:27.954156",
+        "timestamp": "2026-12-21T15:33:26.637058",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "25.10.4"
+            "nextflow": "26.04.6"
         }
     }
 }
