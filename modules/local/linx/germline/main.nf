@@ -52,7 +52,13 @@ process LINX_GERMLINE {
     """
     mkdir -p linx_germline/
 
-    touch linx_germline/.stub
+    touch linx_germline/linx.version
+    touch linx_germline/${meta.sample_id}.linx.germline.breakend.tsv
+    touch linx_germline/${meta.sample_id}.linx.germline.clusters.tsv
+    touch linx_germline/${meta.sample_id}.linx.germline.disruption.tsv
+    touch linx_germline/${meta.sample_id}.linx.germline.driver.catalog.tsv
+    touch linx_germline/${meta.sample_id}.linx.germline.links.tsv
+    touch linx_germline/${meta.sample_id}.linx.germline.svs.tsv
 
     echo -e '${task.process}:\\n  stub: noversions\\n' > versions.yml
     """
