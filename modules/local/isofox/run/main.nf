@@ -82,7 +82,6 @@ process ISOFOX {
     """
     mkdir -p isofox/
 
-    touch isofox/${meta.sample_id}.isf
     touch isofox/${meta.sample_id}.isf.alt_splice_junc.tsv
     touch isofox/${meta.sample_id}.isf.alt_splice_junc_unfiltered.tsv
     touch isofox/${meta.sample_id}.isf.fusions.tsv

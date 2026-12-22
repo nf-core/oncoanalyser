@@ -265,7 +265,6 @@
                 "subject_a/esvee/subject_a.tumor.esvee.unfiltered.vcf.gz",
                 "subject_a/esvee/subject_a.tumor.esvee.unfiltered.vcf.gz.tbi",
                 "subject_a/isofox",
-                "subject_a/isofox/subject_a.tumor.isf",
                 "subject_a/isofox/subject_a.tumor.isf.alt_splice_junc.tsv",
                 "subject_a/isofox/subject_a.tumor.isf.alt_splice_junc_unfiltered.tsv",
                 "subject_a/isofox/subject_a.tumor.isf.fusions.tsv",
@@ -450,7 +449,6 @@
                 "subject_a.tumor.cuppa_data.tsv.gz:md5,68b329da9893e34099c7d8ad5cb9c940",
                 "subject_a.tumor.esvee.germline.vcf.gz:md5,68b329da9893e34099c7d8ad5cb9c940",
                 "subject_a.tumor.esvee.germline.vcf.gz.tbi:md5,d41d8cd98f00b204e9800998ecf8427e",
-                "subject_a.tumor.isf:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "subject_a.tumor.isf.alt_splice_junc.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "subject_a.tumor.isf.gene_data.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
                 "subject_a.tumor.isf.summary.tsv:md5,d41d8cd98f00b204e9800998ecf8427e",
@@ -544,7 +542,7 @@
                 "subject_a.tumor.virus.annotated.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
             ]
         ],
-        "timestamp": "2026-12-22T09:09:37.883351",
+        "timestamp": "2026-12-22T09:58:36.407949",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"
